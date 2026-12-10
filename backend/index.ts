@@ -54,7 +54,7 @@ const app = new Elysia()
 
       await transporter.sendMail({
         from: smtpUser,
-        to: smtpUser,
+        to: process.env.CONTACT_TO_EMAIL,
         replyTo: email,
         subject: "New Aurelia Residence Enquiry",
         text: `
