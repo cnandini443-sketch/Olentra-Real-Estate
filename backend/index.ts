@@ -53,7 +53,7 @@ const app = new Elysia()
       console.log("Gmail SMTP connection verified.");
 
       await transporter.sendMail({
-        from: smtpUser,
+       from: "Aurelia Residences <chennaramnandini@gmail.com>",
         to: process.env.CONTACT_TO_EMAIL,
         replyTo: email,
         subject: "New Aurelia Residence Enquiry",
