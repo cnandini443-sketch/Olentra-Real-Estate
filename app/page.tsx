@@ -354,7 +354,8 @@ export default function Home() {
     setStatus("");
 
     try {
-      const response = await fetch("https://aurelia-backend-tteo.onrender.com/contact", {
+      const response = await
+      fetch("https://aurelia-backend-tteo.onrender.com/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
