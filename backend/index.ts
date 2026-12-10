@@ -53,6 +53,6 @@ Message: ${message}
       return { success: false, message: "Unable to send enquiry." };
     }
   })
-  .listen(3001);
+  .listen(Number(process.env.PORT) || 3001);
 
 console.log("Aurelia backend running at http://localhost:3001");
