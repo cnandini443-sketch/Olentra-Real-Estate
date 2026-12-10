@@ -18,20 +18,43 @@ const app = new Elysia()
 
       if (!name || !email || !phone || !message) {
         set.status = 400;
-        return { success: false, message: "Please fill all required fields." };
+        return {
+          success: false,
+          message: "Please fill all required fields.",
+        };
+      }
+
+      const smtpUser = process.env.SMTP_USER;
+      const smtpPass = process.env.SMTP_PASS;
+
+      if (!smtpUser || !smtpPass) {
+        console.error("SMTP credentials are missing.");
+        set.status = 500;
+        return {
+          success: false,
+          message: "Email configuration is missing.",
+        };
       }
 
       const transporter = nodemailer.createTransport({
-        service: "gmail",
+        host: "smtp.gmail.com",
+        port: 465,
+        secure: true,
         auth: {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASS,
+          user: smtpUser,
+          pass: smtpPass,
         },
+        connectionTimeout: 10000,
+        greetingTimeout: 10000,
+        socketTimeout: 15000,
       });
 
+      await transporter.verify();
+      console.log("Gmail SMTP connection verified.");
+
       await transporter.sendMail({
-        from: process.env.SMTP_USER,
-        to: process.env.SMTP_USER,
+        from: smtpUser,
+        to: smtpUser,
         replyTo: email,
         subject: "New Aurelia Residence Enquiry",
         text: `
@@ -43,6 +66,8 @@ Message: ${message}
         `,
       });
 
+      console.log("Enquiry email sent successfully.");
+
       return {
         success: true,
         message: "Your enquiry was sent successfully!",
@@ -50,9 +75,13 @@ Message: ${message}
     } catch (error) {
       console.error("Email error:", error);
       set.status = 500;
-      return { success: false, message: "Unable to send enquiry." };
+
+      return {
+        success: false,
+        message: "Unable to send enquiry. Please try again.",
+      };
     }
   })
   .listen(Number(process.env.PORT) || 3001);
 
-console.log("Aurelia backend running at http://localhost:3001");
+console.log("Aurelia backend is running.");
